@@ -17,12 +17,14 @@ export const PROCESS_STEPS = [
 export const PORTFOLIO_CATEGORIES = ["Plumbing", "Heating", "Gas Lines", "Renovation", "Boiler Install"];
 
 // Coloque as fotos em public/img/carousel/ e adicione as entradas abaixo
+const base = import.meta.env.BASE_URL;
+
 export const CAROUSEL_ITEMS = [
-  { src: "/img/carousel/carousel_1.jpg", caption: "Our Work" },
-  { src: "/img/carousel/carousel_2.jpg", caption: "Our Work" },
-  { src: "/img/carousel/carousel_3.jpg", caption: "Our Work" },
-  { src: "/img/carousel/carousel_4.jpg", caption: "Our Work" },
-  { src: "/img/carousel/carousel_5.jpg", caption: "Our Work" },
+  { src: `${base}img/carousel/carousel_1.jpg`, caption: "Our Work" },
+  { src: `${base}img/carousel/carousel_2.jpg`, caption: "Our Work" },
+  { src: `${base}img/carousel/carousel_3.jpg`, caption: "Our Work" },
+  { src: `${base}img/carousel/carousel_4.jpg`, caption: "Our Work" },
+  { src: `${base}img/carousel/carousel_5.jpg`, caption: "Our Work" },
 ];
 
 // Coloque os arquivos de imagem em public/img/ e liste os nomes aqui

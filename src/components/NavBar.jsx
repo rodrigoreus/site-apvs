@@ -21,7 +21,7 @@ export default function NavBar({ onAdmin, scrolled }) {
     }}>
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 24px", display: "flex", alignItems: "center", justifyContent: "space-between", height: 72 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer" }} onClick={() => scrollTo("hero")}>
-          <img src="/img/apvs_bg.png" alt="AP Vitoria Logo" style={{ height: 42, width: "auto", objectFit: "contain" }} />
+          <img src={`${import.meta.env.BASE_URL}img/apvs_bg.png`} alt="AP Vitoria Logo" style={{ height: 42, width: "auto", objectFit: "contain" }} />
           <div>
             <div style={{ color: COLORS.gray, fontSize: 10, letterSpacing: 2, textTransform: "uppercase" }}>Plumbing & Heating</div>
           </div>
