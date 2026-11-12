@@ -1,0 +1,340 @@
+---
+import "@fontsource/anton";
+import "@fontsource-variable/archivo";
+import "../styles/global.css";
+import { Image } from "astro:assets";
+import PipeSystem from "../components/PipeSystem.jsx";
+import { SITE, SERVICES, PROCESS_STEPS, STATS, WEB3FORMS_KEY } from "../data/site.js";
+import logo from "../assets/logo.png";
+import edgar from "../assets/edgar.jpg";
+import w1 from "../assets/work/carousel_1.jpg";
+import w2 from "../assets/work/carousel_2.jpg";
+import w3 from "../assets/work/carousel_3.jpg";
+import w4 from "../assets/work/carousel_4.jpg";
+import w5 from "../assets/work/carousel_5.jpg";
+
+const WORK = [
+  { src: w4, alt: "Red and blue PEX supply lines running from a manifold along a basement ceiling" },
+  { src: w2, alt: "Plumbing rough-in inside open framed walls of a house under construction" },
+  { src: w1, alt: "Finished kitchen with white cabinets, dark counters and a farmhouse sink" },
+  { src: w5, alt: "Drain and supply rough-in on an open stud wall" },
+  { src: w3, alt: "Completed kitchen renovation with stainless steel appliances" },
+];
+
+const ICONS = {
+  wrench: '<path pathLength="1" d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.1 2.1 0 0 1-3-3z"/><path pathLength="1" d="M14.7 6.3 17 4a4 4 0 0 0-5.3 5.3"/>',
+  flame: '<path pathLength="1" d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.5 1 2.2 2 2.5C10.5 8 11 5.5 12 3z"/>',
+  drop: '<path pathLength="1" d="M12 3.5c3 3.8 5.5 6.700 5.5 10a5.5 5.5 0 0 1-11 0c0-3.300 2.5-6.2 5.5-10z"/><path pathLength="1" d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/>',
+  rough: '<path pathLength="1" d="M4 7h9a4 4 0 0 1 4 4v9"/><path pathLength="1" d="M4 11h9v9"/><path pathLength="1" d="M4 5v8M11 20h8"/>',
+  gas: '<circle pathLength="1" cx="12" cy="13" r="7"/><path pathLength="1" d="M12 13l3-3.5M12 3v3M8.5 20.5h7"/>',
+  boiler: '<rect pathLength="1" x="6" y="3" width="12" height="15" rx="2"/><circle pathLength="1" cx="12" cy="9.5" r="2.5"/><path pathLength="1" d="M9 18v3M15 18v3M9.5 14.5h5"/>',
+};
+const icon = (n) => ICONS[n];
+
+const base = import.meta.env.BASE_URL;
+const canonical = new URL(base, Astro.site).href;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Plumber",
+  name: SITE.name,
+  description: SITE.description,
+  url: canonical,
+  telephone: "+1-857-237-7208",
+  email: SITE.email,
+  image: new URL(edgar.src, Astro.site).href,
+  areaServed: { "@type": "State", name: "Massachusetts" },
+  sameAs: [SITE.instagram],
+};
+const PHONE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{SITE.title}</title>
+    <meta name="description" content={SITE.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href={`${base}logo.png`} />
+    <meta name="theme-color" content="#0b1d3a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={SITE.title} />
+    <meta property="og:description" content={SITE.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(w4.src, Astro.site).href} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <header class="nav" id="nav">
+      <div class="nav-in">
+        <a class="nav-logo" href="#hero" aria-label="AP Vitoria Services, back to top">
+          <Image src={logo} alt="AP Vitoria Services" height={88} loading="eager" />
+        </a>
+        <nav aria-label="Main">
+          <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#portfolio">Our work</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn-red" href={SITE.phoneHref} aria-label={`Call ${SITE.phone}`}>
+          <Fragment set:html={PHONE_ICON} /><span>{SITE.phone}</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="pipe-root" style="position:relative">
+      <section id="hero" class="hero dark">
+        <div class="wrap hero-grid">
+          <div>
+            <h1><span>We've got you</span><span class="accent">covered.</span></h1>
+            <p class="lead">
+              No matter the project — big or small — AP Vitoria Services delivers expert plumbing
+              and heating solutions across Massachusetts.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-red" href={SITE.phoneHref}><Fragment set:html={PHONE_ICON} />Call {SITE.phone}</a>
+              <a class="btn btn-line" href="#contact">Request a quote</a>
+            </div>
+            <ul class="hero-tags">
+              <li>Domestic</li>
+              <li>Commercial</li>
+              <li>Emergency service</li>
+            </ul>
+          </div>
+          <div class="hero-shots">
+            <div class="shot shot-a"><Image src={w4} alt={WORK[0].alt} width={640} loading="eager" /></div>
+            <div class="shot shot-b"><Image src={w2} alt={WORK[1].alt} width={320} loading="eager" /></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="light pad">
+        <div class="wrap">
+          <h2>What we fix, fit and install</h2>
+          <p class="lead">Plumbing and heating for homes and businesses, handled by one team from the first leak to the final inspection.</p>
+          <div class="cards">
+            {SERVICES.map((s, i) => (
+              <article class:list={["card", { big: i < 2 }]} data-reveal style={`--i:${i}`}>
+                <div class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icon(s.icon)} /></div>
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="process" class="dark pad">
+        <div class="wrap">
+          <h2>From first call to finished job</h2>
+          <ol class="steps" data-reveal-group>
+            {PROCESS_STEPS.map((s, i) => (
+              <li class="step" style={`--i:${i}`}>
+                <div class="step-node" aria-hidden="true"></div>
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="portfolio" class="light pad">
+        <div class="wrap">
+          <h2>Work we're proud to sign</h2>
+          <p class="lead">Rough-ins, manifolds and finished kitchens from recent jobs.</p>
+          <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Recent projects">
+            <div class="stage">
+              {WORK.map((w, i) => (
+                <div class:list={["slide", { on: i === 0 }]} aria-hidden={i === 0 ? "false" : "true"}>
+                  <Image src={w.src} alt={w.alt} width={640} loading="eager" />
+                </div>
+              ))}
+              <div class="stage-ui">
+                <div class="count" aria-live="polite"><span data-count>01</span> <small>/ {String(WORK.length).padStart(2, "0")}</small></div>
+                <div class="arrows">
+                  <button type="button" data-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+                  <button type="button" data-next aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+                </div>
+              </div>
+              <div class="progress"><span data-progress></span></div>
+            </div>
+            <div class="thumbs">
+              {WORK.map((w, i) => (
+                <button type="button" data-thumb={i} aria-label={`Show photo ${i + 1}`} aria-current={i === 0 ? "true" : "false"}>
+                  <Image src={w.src} alt="" width={160} />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="light pad about">
+        <div class="wrap about-grid">
+          <figure class="portrait" data-reveal>
+            <Image src={edgar} alt="Edgar, founder of AP Vitoria Services, working with a power tool on a job site" width={583} />
+            <figcaption><b>Edgar</b>CEO &amp; Founder</figcaption>
+          </figure>
+          <div>
+            <h2>Meet Edgar, our CEO</h2>
+            <p>
+              AP Vitoria Services has helped thousands of clients renovate their homes and achieve
+              the first step of their dreams — getting things working.
+            </p>
+            <p>
+              We handle both domestic and commercial plumbing with the same dedication and expertise.
+            </p>
+            <p class="quote">A job well done is only possible with AP Vitoria Services.</p>
+            <ul class="stats">
+              {STATS.map(([n, l]) => <li><b>{n}</b><span>{l}</span></li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="dark pad">
+        <div class="wrap contact-grid">
+          <div>
+            <h2>Tell us what's going on</h2>
+            <p class="lead">Call, text or send the form. You get a transparent, fair quote before any work starts.</p>
+            <ul class="channels">
+              <li><a href={SITE.phoneHref}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg><span><small>Phone</small><strong>{SITE.phone}</strong></span></a></li>
+              <li><a href={`mailto:${SITE.email}`}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 7l8.5 6 8.5-6" /></svg><span><small>Email</small><strong>{SITE.email}</strong></span></a></li>
+              <li><a href={SITE.instagram} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></svg><span><small>Instagram</small><strong>{SITE.instagramHandle}</strong></span></a></li>
+              <li><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg><span><small>Service area</small><strong>{SITE.area}</strong></span></div></li>
+            </ul>
+            <div class="urgent">
+              <b>Emergency service</b>
+              <p>Available for urgent plumbing emergencies. Call us anytime!</p>
+            </div>
+          </div>
+
+          <form class="form" id="quote-form" data-key={WEB3FORMS_KEY} data-email={SITE.email}>
+            <label>Full name<input name="name" type="text" autocomplete="name" required placeholder="John Smith" /></label>
+            <label>Phone number<input name="phone" type="tel" autocomplete="tel" required placeholder="(555) 000-0000" /></label>
+            <label class="full">Email address<input name="email" type="email" autocomplete="email" placeholder="john@example.com" /></label>
+            <label class="full">How can we help?<textarea name="message" required placeholder="Leaking pipe in the basement, no heat, new boiler install…"></textarea></label>
+            <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button class="btn btn-red full" type="submit">Send request</button>
+            <p class="form-note full" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <PipeSystem client:only="react" />
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <Image src={logo} alt="AP Vitoria Services" height={80} />
+        <span>Plumbing &amp; Heating — Massachusetts, USA</span>
+        <span>&copy; {new Date().getFullYear()} AP Vitoria Services. All rights reserved.</span>
+      </div>
+    </footer>
+
+    <div class="callbar">
+      <a class="btn btn-red" href={SITE.phoneHref}><Fragment set:html={PHONE_ICON} />Call now</a>
+      <a class="btn btn-line" href="#contact">Get a quote</a>
+    </div>
+
+    <script>
+      // cabeçalho
+      const nav = document.getElementById("nav");
+      const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 40);
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      // entradas no scroll
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
+        { threshold: 0.2, rootMargin: "0px 0px -8% 0px" }
+      );
+      document.querySelectorAll("[data-reveal], [data-reveal-group]").forEach((el) => io.observe(el));
+
+      // brilho que segue o cursor nos cards
+      document.querySelectorAll(".card").forEach((card) => {
+        card.addEventListener("pointermove", (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          card.style.setProperty("--my", `${e.clientY - r.top}px`);
+        });
+      });
+
+      // carrossel
+      document.querySelectorAll("[data-carousel]").forEach((root) => {
+        const slides = [...root.querySelectorAll(".slide")];
+        const thumbs = [...root.querySelectorAll("[data-thumb]")];
+        const count = root.querySelector("[data-count]");
+        const bar = root.querySelector("[data-progress]");
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let cur = 0;
+        const go = (n) => {
+          cur = (n + slides.length) % slides.length;
+          slides.forEach((s, i) => { s.classList.toggle("on", i === cur); s.setAttribute("aria-hidden", String(i !== cur)); });
+          thumbs.forEach((t, i) => t.setAttribute("aria-current", String(i === cur)));
+          count.textContent = String(cur + 1).padStart(2, "0");
+          if (!reduce) { bar.classList.remove("run"); void bar.offsetWidth; bar.classList.add("run"); }
+        };
+        bar.addEventListener("animationend", () => go(cur + 1));
+        root.querySelector("[data-prev]").addEventListener("click", () => go(cur - 1));
+        root.querySelector("[data-next]").addEventListener("click", () => go(cur + 1));
+        thumbs.forEach((t, i) => t.addEventListener("click", () => go(i)));
+        const pause = (p) => root.classList.toggle("paused", p);
+        root.addEventListener("pointerenter", () => pause(true));
+        root.addEventListener("pointerleave", () => pause(false));
+        root.addEventListener("focusin", () => pause(true));
+        root.addEventListener("focusout", () => pause(false));
+        root.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowLeft") go(cur - 1);
+          if (e.key === "ArrowRight") go(cur + 1);
+        });
+        go(0);
+      });
+
+      // formulário
+      const form = document.getElementById("quote-form");
+      const note = form.querySelector(".form-note");
+      const btn = form.querySelector("button[type=submit]");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(form));
+        if (data.botcheck) return;
+        const key = form.dataset.key;
+        const done = () => {
+          form.innerHTML = `<div class="form-done" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><h3>Request sent</h3><p>Thanks, ${data.name.split(" ")[0].replace(/[<>&]/g, "")}. We'll get back to you shortly.</p></div>`;
+        };
+        if (!key || key.startsWith("YOUR_")) {
+          // sem chave configurada: abre o e-mail do visitante já preenchido
+          const body = `Name: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email}\n\n${data.message}`;
+          location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent("Quote request from " + data.name)}&body=${encodeURIComponent(body)}`;
+          note.textContent = "Your email app should open with the message ready to send.";
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = "Sending…";
+        note.className = "form-note full";
+        note.textContent = "";
+        try {
+          const res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ access_key: key, subject: `Quote request from ${data.name}`, from_name: "AP Vitoria Services website", ...data }),
+          });
+          const json = await res.json();
+          if (!json.success) throw new Error(json.message);
+          done();
+        } catch {
+          btn.disabled = false;
+          btn.textContent = "Send request";
+          note.classList.add("err");
+          note.textContent = "The message didn't go through. Please try again or call (857) 237-7208.";
+        }
+      });
+    </script>
+  </body>
+</html>
